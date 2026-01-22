@@ -1,0 +1,121 @@
+[
+    {
+        "id": "8ade4bbedbaaa1ac",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "47675105a747114d",
+        "type": "mqtt in",
+        "z": "8ade4bbedbaaa1ac",
+        "name": "Subscr Rain Data",
+        "topic": "demo/rain/anel/plain",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 360,
+        "wires": [
+            [
+                "d5b38fcf1086080e"
+            ]
+        ]
+    },
+    {
+        "id": "d5b38fcf1086080e",
+        "type": "function",
+        "z": "8ade4bbedbaaa1ac",
+        "name": "Parse JSON & Status",
+        "func": "// Jika data base64 diaktifkan nanti:\n// let raw = Buffer.from(msg.payload, 'base64').toString('utf8');\n// msg.payload = JSON.parse(raw);\n\nlet payload = msg.payload;\nif (typeof payload === 'string') {\n    payload = JSON.parse(payload);\n}\n\nmsg.adc = payload.adc;\nmsg.status = payload.status;\n\nreturn [msg, msg];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 360,
+        "wires": [
+            [
+                "b0d8dd81e2707486"
+            ],
+            [
+                "77b0344e7948c6c5"
+            ]
+        ]
+    },
+    {
+        "id": "b0d8dd81e2707486",
+        "type": "ui_gauge",
+        "z": "8ade4bbedbaaa1ac",
+        "name": "ADC Sensor",
+        "group": "646903a63904d7b9",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Nilai ADC Hujan",
+        "label": "ADC",
+        "format": "{{adc}}",
+        "min": 0,
+        "max": 4095,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": 2400,
+        "seg2": 3500,
+        "x": 540,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "77b0344e7948c6c5",
+        "type": "ui_text",
+        "z": "8ade4bbedbaaa1ac",
+        "group": "646903a63904d7b9",
+        "order": 2,
+        "width": 6,
+        "height": 2,
+        "name": "Status Cuaca",
+        "label": "Status Cuaca",
+        "format": "{{status}}",
+        "layout": "row-spread",
+        "x": 540,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "nodered-client",
+        "usetls": false,
+        "keepalive": "60"
+    },
+    {
+        "id": "646903a63904d7b9",
+        "type": "ui_group",
+        "name": "Monitoring Hujan",
+        "tab": "d9037ee9ca785acb",
+        "order": 1,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "d9037ee9ca785acb",
+        "type": "ui_tab",
+        "name": "Rain Dashboard",
+        "icon": "dashboard",
+        "order": 1
+    }
+]
